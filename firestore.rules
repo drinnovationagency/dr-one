@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if owns(uid) && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt']) && request.resource.data.email == request.auth.token.email;
+      allow update: if owns(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+      allow delete: if owns(uid);
+    }
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'text', 'image', 'likes', 'commentsCount', 'createdAt']) && request.resource.data.likes is list && request.resource.data.commentsCount == 0;
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'commentsCount']) && request.resource.data.likes is list && request.resource.data.likes.size() <= 10000 && request.resource.data.commentsCount is int && request.resource.data.commentsCount >= resource.data.commentsCount;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid', 'email', 'text', 'createdAt']) && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000;
+        allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}
