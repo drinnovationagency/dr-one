@@ -20,6 +20,11 @@ service cloud.firestore {
         allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
       }
     }
+    match /stories/{storyId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid','name','caption','image','createdAt','expiresAt']);
+      allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
     match /conversations/{conversationId} {
       allow read: if signedIn() && request.auth.uid in resource.data.members;
       allow create: if signedIn()
