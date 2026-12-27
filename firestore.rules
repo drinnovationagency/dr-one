@@ -20,6 +20,40 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if signedIn() && resource.data.followerUid == request.auth.uid;
     }
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.toUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.keys().hasOnly(['toUid','fromUid','title','body','type','read','createdAt'])
+        && request.resource.data.read == false;
+      allow update, delete: if signedIn() && resource.data.toUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+    match /blocks/{blockId} {
+      allow read: if signedIn() && resource.data.blockerUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.blockerUid == request.auth.uid
+        && request.resource.data.blockedUid is string
+        && request.resource.data.blockedUid != request.auth.uid
+        && request.resource.data.keys().hasOnly(['blockerUid','blockedUid','createdAt'])
+        && blockId == request.auth.uid + '_' + request.resource.data.blockedUid;
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.blockerUid == request.auth.uid;
+    }
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.targetId is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 5
+        && request.resource.data.reason.size() <= 500
+        && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasOnly(['reporterUid','targetId','targetType','reason','status','createdAt']);
+      allow read: if signedIn() && (resource.data.reporterUid == request.auth.uid || request.auth.token.email == 'drinnovationagency@gmail.com');
+      allow update, delete: if signedIn() && request.auth.token.email == 'drinnovationagency@gmail.com';
+    }
     match /posts/{postId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'text', 'image', 'likes', 'commentsCount', 'createdAt']) && request.resource.data.likes is list && request.resource.data.commentsCount == 0;
