@@ -1,0 +1,1 @@
+export default function Notifications(){return <section className="panel"><h1>Notifications</h1><p>Notification center. Push requires Firebase Cloud Messaging and user consent.</p></section>}

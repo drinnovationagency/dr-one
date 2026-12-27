@@ -1,0 +1,1 @@
+export default function Academy(){return <section className="panel"><h1>DR Academy</h1><h2>Digital Skills Starter</h2><p>Courses, lessons, quizzes and learner progress. Certificate issue/verification must be handled securely on backend.</p></section>}

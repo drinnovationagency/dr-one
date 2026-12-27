@@ -1,0 +1,1 @@
+import {getMessaging,getToken} from 'firebase/messaging';import {getApp} from 'firebase/app';export async function requestPushToken(vapidKey:string){if(!('Notification'in window))throw new Error('Notifications unsupported');if(await Notification.requestPermission()!=='granted')throw new Error('Permission denied');return getToken(getMessaging(getApp()),{vapidKey})}

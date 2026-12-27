@@ -1,0 +1,1 @@
+export type Story={id:string;name:string;avatarUrl?:string};export default function StoryBar({stories}:{stories:Story[]}){return <div style={{display:'flex',gap:12,overflowX:'auto'}}>{stories.map(s=><button key={s.id}>{s.avatarUrl?<img src={s.avatarUrl} width="42" height="42" alt=""/>:'◉'}<small>{s.name}</small></button>)}</div>}

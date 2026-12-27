@@ -1,0 +1,1 @@
+import {useState} from 'react';export default function Explore(){const [q,Q]=useState('');return <section className="panel"><h1>Explore</h1><input value={q} onChange={e=>Q(e.target.value)} placeholder="Search posts, users, tags"/><p>Search UI. Connect a search backend for live results.</p></section>}

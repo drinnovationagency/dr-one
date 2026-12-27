@@ -1,0 +1,1 @@
+export default function Business(){return <section className="panel"><h1>Business Hub</h1><p>Business profile, service catalog, inquiries and booking workspace.</p><button onClick={()=>alert('Demo only: connect protected booking backend to save.')}>New inquiry</button></section>}

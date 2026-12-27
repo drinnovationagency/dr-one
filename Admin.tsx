@@ -1,0 +1,1 @@
+export default function Admin(){return <section className="panel"><h1>Admin Dashboard</h1><p>Admin UI shell. Protect admin actions with Firebase custom claims and server authorization.</p></section>}

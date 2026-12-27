@@ -1,0 +1,1 @@
+export default function Reels(){return <section className="panel"><h1>DR Reels</h1><input type="file" accept="video/*"/><p>Short-video UI starter. Actual upload needs Storage, moderation and media delivery setup.</p></section>}

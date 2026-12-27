@@ -1,0 +1,1 @@
+const links=['Home','Social Feed','Explore','Reels','Creator Studio','Business Hub','DR Academy','AI Hub','Messages','Notifications','Profile','Settings'];export default function Sidebar({onNavigate}:{onNavigate:(s:string)=>void}){return <nav>{links.map(s=><button key={s} onClick={()=>onNavigate(s)}>{s}</button>)}</nav>}

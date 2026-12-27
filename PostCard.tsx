@@ -1,0 +1,1 @@
+export type Post={id:string;authorName:string;body:string;createdAt?:string;likes?:number};export default function PostCard({post}:{post:Post}){return <article className="panel"><b>{post.authorName}</b><p>{post.body}</p><small>{post.createdAt||'Recent'} · {post.likes||0} likes</small><button>Like</button><button>Comment</button><button>Share</button></article>}

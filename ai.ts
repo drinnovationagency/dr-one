@@ -1,0 +1,2 @@
+// Provider keys must stay on a secured backend, never in browser code.
+export async function askAI(prompt:string){const url=import.meta.env.VITE_AI_ENDPOINT;if(!url)throw new Error('Set VITE_AI_ENDPOINT to your secure backend');const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error(`AI service ${r.status}`);const d=await r.json();return String(d.answer??d.output??'No answer')}

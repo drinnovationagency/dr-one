@@ -1,0 +1,1 @@
+export default function VideoPlayer({src,poster}:{src:string;poster?:string}){return <video controls playsInline preload="metadata" poster={poster} style={{width:'100%',maxWidth:720,borderRadius:14}}><source src={src}/>Video unsupported.</video>}
