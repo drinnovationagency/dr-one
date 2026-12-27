@@ -20,6 +20,12 @@ service cloud.firestore {
         allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
       }
     }
+    match /reels/{reelId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid','name','caption','video','likes','createdAt']) && request.resource.data.likes is list && request.resource.data.likes.size() == 0;
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']) && request.resource.data.likes is list && request.resource.data.likes.size() <= 10000;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
     match /stories/{storyId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid','name','caption','image','createdAt','expiresAt']);
