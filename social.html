@@ -69,6 +69,60 @@ input:focus,textarea:focus{border-color:#718fff;box-shadow:0 0 0 3px #718fff20}t
 #chatMessages .card{max-width:88%;padding:12px 14px;background:#20283a;border:0}
 #chatMessages .card:has(b:first-child){margin-left:auto!important}
 @media(max-width:700px){.page-head{padding:18px;border-radius:17px}.page-head h2{font-size:23px!important}.page-section{padding:14px}.profile-cover{height:105px}.profile-big{width:76px;height:76px}.stat b{font-size:18px}}
+
+/* Instagram-grade page layouts across every DR One section */
+.page-head{position:relative;overflow:hidden;margin:0 0 18px;padding:25px 24px 22px;border:1px solid #292e3b;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#34416b55,transparent 48%),linear-gradient(135deg,#171b27,#101218 70%);box-shadow:0 15px 45px #0003}
+.page-head .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:850;color:#9db4ff;margin-bottom:9px}
+.page-head h2{font-size:29px!important;line-height:1.1;margin:0 0 8px!important;letter-spacing:-1px!important}
+.page-head p{color:#aab1c0;line-height:1.55;margin:0;max-width:520px}
+.page-section{padding:20px;margin:0 0 16px;border:1px solid #292e3b;border-radius:19px;background:linear-gradient(145deg,#151821,#101218)}
+.page-section h3{font-size:16px;margin:0 0 13px;letter-spacing:-.2px}
+.field-label{display:block;color:#aab2c3;font-size:12px;font-weight:700;margin:12px 0 3px}
+.notice-line{font-size:13px;color:#9db4ff;min-height:18px}
+#module{background:transparent;border:0;box-shadow:none;padding:0;min-height:350px}
+#module>.card{background:#12151d;border:1px solid #292e3b;border-radius:18px}
+#module input,#module textarea,#module select{background:#0b0d13;border-color:#303644}
+#module button{min-height:42px}
+#module a{color:#a9bcff;text-decoration:none;font-weight:700}
+#module a:hover{text-decoration:underline}
+#peopleResults>.card{display:flex;align-items:center;gap:13px;padding:14px 16px}
+#peopleResults .avatar{width:52px;height:52px;border:2px solid #343b50}
+#peopleResults .card button{margin-left:auto;min-width:95px}
+#reelFeed article.card{max-width:480px;margin:18px auto;padding:12px;background:#090a0e;border:1px solid #292e3b;border-radius:20px;overflow:hidden}
+#reelFeed video{width:100%;height:min(70vh,680px);object-fit:contain;background:#030406;border-radius:13px;margin-top:12px}
+#storyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#storyList>.card{padding:10px;overflow:hidden}
+#storyList .postimg{height:260px;object-fit:cover;border-radius:12px;margin:8px 0}
+#chatList button{background:#1a1e29;border:1px solid #2d3341;border-radius:14px;padding:14px;color:#e8ebf3}
+#chatMessages{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow:auto;padding:12px 2px}
+#chatMessages>.card{max-width:85%;padding:12px 15px;margin:0;background:#1a1e29;border-radius:16px}
+#chatMessages>.card:has(b:first-child){align-self:flex-start}
+#chatMessages .postimg{max-height:280px}
+#profileInfo{display:grid;grid-template-columns:112px 1fr;gap:12px 20px;align-items:center;min-height:150px}
+#profileInfo>img,#profileInfo>.avatar{width:104px!important;height:104px!important;grid-row:span 4;border-radius:50%;object-fit:cover;border:3px solid #343b4a}
+#profileInfo h3{font-size:22px;margin:0}
+#profileInfo p{margin:2px 0;color:#b4bbca}
+#profileInfo b{font-size:14px;color:#f5f6fa}
+#module .page-section:has(#profileName){margin-top:16px}
+#notificationList>.card{position:relative;padding:18px 18px 18px 54px}
+#notificationList>.card:before{content:"✦";position:absolute;left:17px;top:18px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#293653;color:#a9bdff}
+#bizList,#courseList{display:grid;grid-template-columns:1fr;gap:10px}
+#bizList>.card,#courseList>.card{padding:20px;background:linear-gradient(145deg,#171b26,#111319)}
+#module .tag{display:inline-flex;margin-bottom:7px}
+#module .actions{flex-wrap:wrap}
+@media(max-width:700px){
+ .page-head{padding:21px 18px;border-radius:18px;margin-bottom:13px}
+ .page-head h2{font-size:25px!important}
+ .page-section{padding:16px;border-radius:16px}
+ #profileInfo{grid-template-columns:86px 1fr;gap:8px 14px}
+ #profileInfo>img,#profileInfo>.avatar{width:82px!important;height:82px!important}
+ #profileInfo h3{font-size:18px}
+ #storyList{grid-template-columns:1fr 1fr;gap:8px}
+ #storyList .postimg{height:190px}
+ #reelFeed article.card{margin:12px 0}
+ #reelFeed video{height:65vh}
+ #chatMessages>.card{max-width:92%}
+}
 </style></head><body><header><div class="logo">DR <span>ONE</span><small style="display:block;font-size:10px;letter-spacing:2px">SOCIAL · CREATE · CONNECT</small></div><span id="status" class="muted">Sign in to start</span><button id="logout" class="hide">Log out</button></header>
 <div id="auth" class="card auth"><span class="tag">DR ONE COMMUNITY</span><h1>Your world.<br><span style="background:linear-gradient(100deg,#7798ff,#f36aa9);background-clip:text;-webkit-background-clip:text;color:transparent">Your community.</span></h1><p class="muted">Create your space. Share moments. Discover people on DR One.</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password (6+ characters)"><div class="row"><button id="signup">Create account</button><button id="login">Log in</button></div><p id="authmsg" class="toast"></p></div>
 <div id="app" class="shell hide"><aside class="left card nav"><b>Explore DR One</b><button class="active" data-tab="feed">⌂ Home Feed</button><button data-tab="explore">⌕ Explore</button><button data-tab="notifications">♧ Notifications</button><button data-tab="safety">🛡 Safety & Reports</button><button data-tab="admin">⚙ Admin</button><button data-tab="reels">▶ Reels & Video</button><button data-tab="messages">✉ Messages</button><button data-tab="stories">◉ Stories</button><button data-tab="profile">♙ Profile</button><button data-tab="business">▣ Business</button><button data-tab="learning">▤ Learning</button></aside><main><h2 id="title">Home Feed</h2><div id="feedtab"><div class="card stories" id="stories"></div><div class="card"><b>Share a moment</b><textarea id="text" placeholder="What's happening?"></textarea><input id="photo" type="file" accept="image/*"><button id="post">Publish post</button><p id="msg" class="toast"></p></div><div id="feed"></div></div><div id="module" class="card hide"></div></main><aside class="right"><div class="card"><span class="tag">DR ONE COMMUNITY</span><h3>Discover creators</h3><p class="muted">Share original moments, connect with creators and grow your community.</p></div><div class="card"><b>Make it yours</b><p class="muted">Complete your profile, follow people and share your first post.</p></div></aside></div><nav class="bottom hide" id="bottom"><button data-tab="feed">Home</button><button data-tab="explore">Explore</button><button data-tab="reels">Video</button><button data-tab="messages">Chat</button><button data-tab="profile">Profile</button></nav>
@@ -101,7 +155,7 @@ explore:'<div class="page-head"><div class="eyebrow">Discover · DR One</div><h2
 reels:'<div class="page-head"><div class="eyebrow">Watch · Create · Share</div><h2>Reels</h2><p>Short videos from the DR One community.</p></div><div class="page-section"><h3>Create a reel</h3><label class="field-label">Choose video · up to 50 MB</label><input id="reelFile" type="file" accept="video/*"><label class="field-label">Caption</label><input id="reelCaption" placeholder="Write a caption…"><button id="publishReel">＋ Publish Reel</button><p id="reelNotice" class="notice-line"></p></div><div id="reelFeed"></div>',
 messages:'<div class="page-head"><div class="eyebrow">Private space</div><h2>Messages</h2><p>Continue conversations and share attachments.</p></div><div class="page-section"><h3>Start a conversation</h3><div class="row"><input id="chatEmail" type="email" placeholder="Friend’s registered email"><button id="startChat">Find</button></div><p id="chatNotice" class="notice-line"></p><h3>Your conversations</h3><div id="chatList" class="muted">Loading chats…</div></div><div class="page-section"><b id="chatHeading">Choose a conversation</b><div id="chatMessages"></div><div class="row"><input id="chatText" placeholder="Write a message…" disabled><button id="sendChat" disabled>Send</button></div><div class="row"><input id="chatFile" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt,.zip" disabled><button id="sendFile" disabled class="soft-btn">Attach</button></div></div>',
 stories:'<div class="page-head"><div class="eyebrow">Moments · 24 hours</div><h2>Stories</h2><p>Share a photo update with your community. Stories disappear from view after 24 hours.</p></div><div class="page-section"><h3>Add to your story</h3><input id="storyFile" type="file" accept="image/*"><input id="storyCaption" placeholder="Add a short caption…"><button id="addStory">＋ Share story</button><p id="storyNotice" class="notice-line"></p></div><div id="storyList"></div>',
-profile:'<div class="page-head"><div class="eyebrow">Your identity</div><h2>Profile</h2><p>Build a profile that represents you.</p></div><div id="profileInfo" class="page-section">Loading profile…</div><div class="page-section"><h3>Edit profile</h3><label class="field-label">Display name</label><input id="profileName" placeholder="Your name"><label class="field-label">Bio</label><textarea id="profileBio" placeholder="Tell people about yourself"></textarea><label class="field-label">Avatar image URL</label><input id="profileAvatar" placeholder="https://…"><button id="saveProfile">Save changes</button><p id="profileNotice" class="notice-line"></p></div>',
+profile:'<div class="page-head"><div class="eyebrow">DR ONE · CREATOR PROFILE</div><h2>Your profile</h2><p>Your posts, followers and creator identity in one place.</p></div><div id="profileInfo" class="page-section">Loading profile…</div><div class="page-section"><h3>Edit profile</h3><label class="field-label">Display name</label><input id="profileName" placeholder="Your name"><label class="field-label">Bio</label><textarea id="profileBio" placeholder="Tell people about yourself"></textarea><label class="field-label">Avatar image URL</label><input id="profileAvatar" placeholder="https://…"><button id="saveProfile">Save changes</button><p id="profileNotice" class="notice-line"></p></div>',
 notifications:'<div class="page-head"><div class="eyebrow">Stay in the loop</div><h2>Notifications</h2><p>Updates about activity and your community.</p></div><div id="notificationList"></div><p id="notificationNotice" class="notice-line"></p>',
 safety:'<div class="page-head"><div class="eyebrow">Your account · Your control</div><h2>Safety center</h2><p>Report harmful activity and manage blocked accounts.</p></div><div class="page-section"><h3>Report a concern</h3><label class="field-label">Post ID or user UID</label><input id="reportTarget" placeholder="Enter content or account ID"><label class="field-label">Report type</label><select id="reportType"><option value="post">Post</option><option value="user">User</option><option value="reel">Reel</option></select><label class="field-label">Reason</label><textarea id="reportReason" placeholder="Describe the issue…"></textarea><button id="sendReport">Submit report</button><p id="safetyNotice" class="notice-line"></p></div><div class="page-section"><h3>Block an account</h3><input id="blockTarget" placeholder="User UID"><button id="blockUser" class="soft-btn">Block user</button><h3 style="margin-top:20px">Blocked accounts</h3><div id="blockedList"></div></div>',
 business:'<div class="page-head"><div class="eyebrow">Creator tools</div><h2>Business pages</h2><p>Present your brand, services and contact details to the DR One community.</p></div><div class="page-section"><h3>Create a business page</h3><input id="bizName" placeholder="Business / brand name"><input id="bizCategory" placeholder="Category"><textarea id="bizAbout" placeholder="Describe your business and services"></textarea><input id="bizContact" placeholder="Website or contact link (optional)"><button id="createBiz">＋ Create page</button><p id="bizNotice" class="notice-line"></p></div><div id="bizList"></div>',
