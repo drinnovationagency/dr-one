@@ -54,6 +54,26 @@ service cloud.firestore {
       allow read: if signedIn() && (resource.data.reporterUid == request.auth.uid || request.auth.token.email == 'drinnovationagency@gmail.com');
       allow update, delete: if signedIn() && request.auth.token.email == 'drinnovationagency@gmail.com';
     }
+    match /businessPages/{pageId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.category is string
+        && request.resource.data.about is string
+        && request.resource.data.keys().hasOnly(['ownerUid','name','category','about','contact','createdAt']);
+      allow update, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+    match /learningCourses/{courseId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.level is string
+        && request.resource.data.description is string
+        && request.resource.data.keys().hasOnly(['creatorUid','title','level','description','link','createdAt']);
+      allow update, delete: if signedIn() && resource.data.creatorUid == request.auth.uid;
+    }
     match /posts/{postId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'text', 'image', 'likes', 'commentsCount', 'createdAt']) && request.resource.data.likes is list && request.resource.data.commentsCount == 0;
