@@ -148,7 +148,7 @@ const cfg={apiKey:"AIzaSyDOoLXpCc7kjMVGRSxkTbZh3Xs-d8jI3qU",authDomain:"dr-one-2
 const a=initializeApp(cfg),auth=getAuth(a),db=getFirestore(a),st=getStorage(a),$=x=>document.getElementById(x);let me,unsubscribe;const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("signup").onclick=async()=>{try{let u=await createUserWithEmailAndPassword(auth,$("email").value,$("password").value);await setDoc(doc(db,"users",u.user.uid),{name:u.user.email.split("@")[0],email:u.user.email,createdAt:serverTimestamp()});$("authmsg").textContent="Account created";}catch(e){$("authmsg").textContent=e.message}};
 $("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){$("authmsg").textContent=e.message}};$("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{me=u;$("auth").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("bottom").classList.toggle("hide",!u);$("logout").classList.toggle("hide",!u);$("status").textContent=u?u.email:"Sign in to start";if(u){renderStoryStrip();load();}});
+onAuthStateChanged(auth,u=>{me=u;$("auth").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("bottom").classList.toggle("hide",!u);$("logout").classList.toggle("hide",!u);$("openCreate").classList.toggle("hide",!u);$("status").textContent=u?u.email:"Sign in to start";if(u){renderStoryStrip();load();}});
 
 let activeStories=[],activeStoryIndex=0;
 async function renderStoryStrip(){
